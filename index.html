@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mehedi and Lija Wedding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500&family=Hind+Siliguri:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="cover">
+  <h2>You're invited</h2>
+  <div class="envelope" id="envelope"><div class="flap"></div><button class="seal" id="seal" aria-label="Open invitation">Open</button></div>
+  <p>Tap the seal to open</p>
+</div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="garland" id="garland" aria-hidden="true"></div>
+
+<main>
+  <div class="card" id="card"><div class="inner">
+    <p class="bangla" lang="bn">শুভ বিবাহ</p>
+    <p>Together with our families,<br>we invite you to celebrate the wedding of</p>
+    <h1><span data-f="name1"></span><span class="amp">&amp;</span><span data-f="name2"></span></h1>
+    <div class="date"><span>Friday</span><b>18</b><span>December<br>2026</span></div>
+    <p><span data-f="time"></span><br><span data-f="venue"></span></p>
+    <div class="row">
+      <a class="btn gold" href="#rsvp">RSVP</a>
+      <a class="btn" href="#events">See events</a>
+      <a class="btn" href="gallery.html">Our gallery</a>
+      <a class="btn" href="nikahnama.html">Nikah Nama</a>
+    </div>
+  </div></div>
+
+  <section>
+    <svg class="rings" viewBox="0 0 130 90" aria-hidden="true"><g fill="none" stroke="#e8bd6a" stroke-width="7"><circle cx="48" cy="54" r="30"/><circle cx="82" cy="54" r="30"/></g><path d="M48 8l10 10-10 11-10-11z" fill="#fff5e4"/></svg>
+    <h2 id="countTitle">Counting the days</h2>
+    <div class="count">
+      <div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div>
+      <div><b id="m">0</b><span>Minutes</span></div><div><b id="s">0</b><span>Seconds</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Our moments</h2>
+    <div class="gallery">
+      <figure><div class="pic">
+        <svg viewBox="0 0 200 250" aria-hidden="true"><g fill="none" stroke="#e8bd6a" stroke-width="8"><circle cx="78" cy="135" r="40"/><circle cx="122" cy="135" r="40"/></g><path d="M78 75l14 14-14 16-14-16z" fill="#fff5e4"/></svg>
+        <img src="photo1.jpg" alt="Mehedi and Lija, photo 1" onerror="this.remove()"></div><figcaption>Two hearts</figcaption></figure>
+      <figure><div class="pic">
+        <svg viewBox="0 0 200 250" aria-hidden="true"><path d="M100 235V130M100 235L60 140M100 235L140 140" stroke="#6f9a5b" stroke-width="5"/><g fill="#d9486b"><circle cx="60" cy="125" r="28"/><circle cx="140" cy="125" r="28"/></g><circle cx="100" cy="100" r="36" fill="#f59b1c"/><g fill="#ffd04a"><circle cx="60" cy="125" r="10"/><circle cx="100" cy="100" r="14"/><circle cx="140" cy="125" r="10"/></g><path d="M70 190h60l-30 22z" fill="#e8bd6a"/></svg>
+        <img src="photo2.jpg" alt="Mehedi and Lija, photo 2" onerror="this.remove()"></div><figcaption>In full bloom</figcaption></figure>
+      <figure><div class="pic">
+        <svg viewBox="0 0 200 250" aria-hidden="true"><path d="M100 0v62" stroke="#e8bd6a" stroke-width="3"/><path d="M70 80q30-40 60 0z M62 80h76l14 45-20 55H68l-20-55z" fill="#e8bd6a"/><path d="M76 92h48l9 33-14 42H81l-14-42z" fill="#ffd04a"/><path d="M100 105q22 28 0 45q-22-17 0-45z" fill="#f59b1c"/><path d="M80 180h40l-8 18H88zM100 198v30" stroke="#e8bd6a" stroke-width="4" fill="#e8bd6a"/></svg>
+        <img src="photo3.jpg" alt="Mehedi and Lija, photo 3" onerror="this.remove()"></div><figcaption>Festive lights</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="row"><a class="btn gold" href="gallery.html">View all memories</a></div>
+
+  <section id="events">
+    <h2>The celebration</h2>
+    <div class="events" id="eventList"></div>
+  </section>
+
+  <section>
+    <h2>Wedding day plan</h2>
+    <ul class="timeline">
+      <li><b>7:00 PM</b>Guests arrive and are welcomed</li>
+      <li><b>7:45 PM</b>Wedding ceremony</li>
+      <li><b>8:45 PM</b>Dinner is served</li>
+      <li><b>9:45 PM</b>Photos with the couple</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <details><summary>What should I wear?</summary><p>Festive traditional or formal clothes.</p></details>
+    <details><summary>When should I arrive?</summary><p>Please arrive by 7:00 PM.</p></details>
+    <details><summary>How do I reply?</summary><p>Fill in the form below and press Send in WhatsApp.</p></details>
+    <details><summary>Can I share photos?</summary><p>Yes please. Send your photos to the couple after the celebration.</p></details>
+  </section>
+
+  <section class="panel">
+    <h2>Where to find us</h2>
+    <p data-f="venue"></p><p data-f="address"></p>
+    <div class="row">
+      <a class="btn gold" id="map" target="_blank" rel="noopener">Open map</a>
+      <a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <button class="btn" id="share">Copy invitation</button>
+      <button class="btn" id="music" aria-pressed="false">Play music</button>
+      <button class="btn" id="shower">Shower petals</button>
+      <button class="btn gold" id="party">Celebrate</button>
+    </div>
+  </section>
+
+  <section class="panel" id="rsvp">
+    <h2>Will you join us?</h2>
+    <form id="form">
+      <input id="guest" required placeholder="Your name" aria-label="Your name">
+      <select id="answer" aria-label="Will you attend?"><option>Yes, I will be there</option><option>Sorry, I cannot come</option></select>
+      <textarea id="wish" rows="3" placeholder="Your wishes for the couple" aria-label="Your wishes"></textarea>
+      <div class="row"><button class="btn gold">Send on WhatsApp</button></div>
+    </form>
+    <p id="reply" style="overflow-wrap:anywhere"></p>
+  </section>
+  <section><h2>We can't wait to see you</h2></section>
+</main>
+<div id="toast" role="status"></div>
+<div id="progress"></div>
+<button class="btn" id="top" aria-label="Back to top" hidden>&#8593;</button>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
