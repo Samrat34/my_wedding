@@ -30,9 +30,9 @@ const cv = $("petals"), cx = cv.getContext("2d");
 let petals = [];
 const size = () => { cv.width = innerWidth; cv.height = innerHeight; };
 addEventListener("resize", size); size();
-const petal = (y, keep) => ({x:Math.random()*cv.width, y, r:4+Math.random()*6, v:.5+Math.random()*1.3, a:Math.random()*7, keep, c:["#f59b1c","#d9486b","#ffd04a"][Math.random()*3|0]});
+const petal = (y, keep) => ({x:Math.random()*cv.width, y, r:4+Math.random()*6, v:.5+Math.random()*1.3, a:Math.random()*7, keep, c:["#e8bd6a","#5fc79a","#fff0ad"][Math.random()*3|0]});
 for (let i = 0; i < 24; i++) petals.push(petal(Math.random()*innerHeight, true));
-function burst(){ for (let i = 0; i < 45; i++) petals.push(petal(-Math.random()*300, false)); }
+function burst(){ for (let i = 0; i < 26; i++) petals.push(petal(-Math.random()*300, false)); }
 (function draw(){
   cx.clearRect(0,0,cv.width,cv.height);
   petals = petals.filter(p => {
@@ -95,8 +95,8 @@ function balloons(){
   for (let i = 0; i < 18; i++) {
     const heart = i % 3 === 0, e = document.createElement("div");
     e.className = "float " + (heart ? "" : "balloon");
-    if (heart) { e.textContent = "\u2665"; e.style.cssText = "font-size:42px;color:#ff6f91;"; }
-    else e.style.background = ["#f59b1c","#d9486b","#e8bd6a","#fff5e4"][i%4];
+    if (heart) { e.textContent = "\u2665"; e.style.cssText = "font-size:42px;color:#8ee3b8;"; }
+    else e.style.background = ["#f59b1c","#2e9e74","#e8bd6a","#fff5e4"][i%4];
     e.style.left = Math.random()*90 + "vw";
     e.style.setProperty("--dx", (Math.random()*100-50) + "px");
     e.style.animationDuration = 4 + Math.random()*3 + "s";
@@ -108,7 +108,7 @@ function balloons(){
 }
 function firework(x, y){
   if (calm) return;
-  const colour = ["#ffd04a","#ff6f91","#7fe0c4","#fff5e4"][Math.random()*4|0];
+  const colour = ["#ffd04a","#8ee3b8","#7fe0c4","#fff5e4"][Math.random()*4|0];
   for (let i = 0; i < 28; i++) {
     const p = document.createElement("div"), a = i/28*6.283, r = 60 + Math.random()*70;
     p.className = "spark"; p.style.cssText = `left:${x}px;top:${y}px;background:${colour}`;
@@ -143,10 +143,16 @@ $("music").onclick = e => {
 
 $("form").onsubmit = e => {
   e.preventDefault();
-  const msg = `RSVP from ${$("guest").value}: ${$("answer").value}. ${$("wish").value}`.trim();
+  const msg = `RSVP from ${$("guest").value}: ${$("answer").value}${$("answer").selectedIndex ? "" : ", " + $("count").value}. ${$("wish").value}`.trim();
   const url = `https://wa.me/${INFO.whatsapp}?text=${encodeURIComponent(msg)}`;
   burst();
   window.open(url, "_blank", "noopener");
   const link = Object.assign(document.createElement("a"), {href:url, target:"_blank", rel:"noopener", className:"btn gold", textContent:"Open WhatsApp"});
   $("reply").replaceChildren("Press Send in WhatsApp to deliver your reply. If it did not open, use this button.", document.createElement("br"), link);
 };
+
+/* slowly turning mandala behind the card */
+let art = "";
+for (let i = 0; i < 24; i++) art += `<g transform="rotate(${i*15} 200 200)"><path d="M200 200Q170 100 200 20Q230 100 200 200"/><circle cx="200" cy="14" r="6"/></g>`;
+[60,120,170].forEach(r => art += `<circle cx="200" cy="200" r="${r}" stroke-dasharray="3 7"/>`);
+document.body.insertAdjacentHTML("afterbegin", `<svg class="mandala" viewBox="0 0 400 400" fill="none" stroke="#e8bd6a" aria-hidden="true">${art}</svg>`);

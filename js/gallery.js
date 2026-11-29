@@ -1,23 +1,59 @@
-/* Upload photos named memory1.jpg, memory2.jpg ... next to this file.
-   They appear automatically. Raise MAX if you have more. */
+/* Upload photos named memory1.jpg, memory2.jpg ... next to gallery.html.
+   Demo pictures show only until your first photo is found. */
 const MAX = 40;
+const DEMOS = 6;
 const $ = id => document.getElementById(id);
-let current = 0;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current = 0, slide = null;
 const shots = () => [...document.querySelectorAll(".shot")];
+
 function show(i){
   const all = shots(); current = (i + all.length) % all.length;
-  const img = all[current].firstChild; $("big").src = img.src; $("big").alt = img.alt;
+  const img = all[current].firstChild, big = $("big");
+  big.src = img.src; big.alt = img.alt;
+  big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop");
 }
-for (let n = 1; n <= MAX; n++) {
-  const b = document.createElement("button"), img = new Image();
-  b.className = "shot"; b.hidden = true; b.append(img); $("grid").append(b);
-  img.alt = "Memory " + n;
-  img.onload = () => { b.hidden = false; $("empty").hidden = true; };
-  img.onerror = () => b.remove();
-  img.src = "memory" + n + ".jpg";
-  b.onclick = () => { show(shots().indexOf(b)); $("box").showModal(); };
+
+// resolves to a card if the picture exists, otherwise null
+const load = (src, alt) => new Promise(done => {
+  const img = new Image();
+  img.onload = () => { const b = document.createElement("button"); b.className = "shot"; b.type = "button"; b.append(img); done(b); };
+  img.onerror = () => done(null);
+  img.alt = alt; img.src = src;
+});
+
+async function start(){
+  const many = (n, path, label) => Promise.all(Array.from({length:n}, (_, i) => load(path + (i+1) + ".jpg", label + " " + (i+1))));
+  let cards = (await many(MAX, "memory", "Memory")).filter(Boolean);
+  if (!cards.length) { cards = (await many(DEMOS, "demo/demo", "Demo picture")).filter(Boolean); $("empty").hidden = false; }
+  cards.forEach((b, i) => {
+    b.style.animationDelay = Math.min(i, 12) * .12 + "s";
+    b.onclick = () => { show(i); $("box").showModal(); };
+    $("grid").append(b);
+  });
 }
-$("prev").onclick = () => show(current - 1);
-$("next").onclick = () => show(current + 1);
+start();
+
+function stop(){ clearInterval(slide); slide = null; }
+$("play").onclick = () => {
+  if (!shots().length) return;
+  show(0); $("box").showModal(); stop();
+  slide = setInterval(() => show(current + 1), 2800);
+};
+$("prev").onclick = () => { stop(); show(current - 1); };
+$("next").onclick = () => { stop(); show(current + 1); };
 $("close").onclick = () => $("box").close();
-$("box").onkeydown = e => { if (e.key === "ArrowLeft") show(current - 1); if (e.key === "ArrowRight") show(current + 1); };
+$("box").onclose = stop;
+$("box").onkeydown = e => { if (e.key === "ArrowLeft") $("prev").click(); if (e.key === "ArrowRight") $("next").click(); };
+
+function heart(){
+  if (calm) return;
+  const h = document.createElement("div");
+  h.className = "float"; h.textContent = "\u2665";
+  h.style.cssText = `left:${Math.random()*90}vw;color:${["#8ee3b8","#ffd04a","#fff5e4"][Math.random()*3|0]};font-size:${20+Math.random()*28}px;animation-duration:${4+Math.random()*3}s`;
+  h.style.setProperty("--dx", (Math.random()*100-50) + "px");
+  h.onanimationend = () => h.remove();
+  document.body.append(h);
+}
+$("hearts").onclick = () => { for (let i = 0; i < 20; i++) setTimeout(heart, i*80); };
+setInterval(heart, 1400);
