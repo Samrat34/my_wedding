@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Our Wedding QR Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500&family=Hind+Siliguri:wght@600&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="doc-page">
+<main>
+  <div class="row tools">
+    <a class="btn" href="index.html#home">Back to invitation</a>
+    <button class="btn gold" id="download" type="button" disabled>Download QR card</button>
+    <button class="btn" id="print" type="button" disabled>Print</button>
+  </div>
+  <img class="doc qrdoc" id="doc" alt="QR code card for our wedding website" hidden>
+  <p id="wait">The QR code will appear when the website link is set.</p>
+</main>
+<script src="js/config.js"></script>
+<script src="js/qr-lib.js"></script>
+<script src="js/qr.js"></script>
+</body>
+</html>

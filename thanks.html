@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Thank You</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500&family=Hind+Siliguri:wght@600&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="thanks-page">
+<main>
+  <section style="margin-top:0">
+    <h2>Thank you</h2>
+    <p>Thank you for your love, your duas and your presence.<br>You made our celebration complete.</p>
+    <p><strong>Mehedi &amp; Lija</strong></p>
+    <div class="row"><a class="btn gold" href="gallery.html">Our memories</a><a class="btn gold" href="#wishes">Share a memory</a><a class="btn" href="index.html#home">View the invitation</a></div>
+  </section>
+  <section><div class="wall" id="photos"></div></section>
+  <section class="panel" id="memories-share">
+    <h2>Share your memories</h2>
+    <p>Write a message for the couple and add the photos you took. Everything appears on our wall.</p>
+    <div class="row"><a class="btn gold" href="#wishes">Write a message or add a photo</a><a class="btn" id="album" target="_blank" rel="noopener" hidden>Open photo album</a></div>
+  </section>
+
+  <section id="wishes">
+    <h2>Wishes &amp; memories</h2>
+    <div id="wall" class="wall"><p>Wishes and memories from our friends will appear here.</p></div>
+    <form id="wishFormBox" class="panel wishform" hidden>
+      <h3>Leave a wish or a memory</h3>
+      <input id="wName" required maxlength="60" placeholder="Your name" aria-label="Your name">
+      <textarea id="wText" required rows="4" maxlength="600" placeholder="Your wish, or your best memory with Mehedi &amp; Lija" aria-label="Your wish or memory"></textarea>
+      <label class="filepick">Add a photo (optional)<input id="wPhoto" type="file" accept="image/*"></label>
+      <img id="wPreview" alt="Photo preview" hidden>
+      <input class="trap" id="wTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row"><button class="btn gold" id="wSend" type="submit">Post to the wall</button></div>
+      <p id="wMsg" role="status"></p>
+    </form>
+    <div class="row"><a class="btn gold" id="wishForm" target="_blank" rel="noopener" hidden>Write a wish</a></div>
+  </section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/extras.js"></script>
+<script>
+// your best photos: memory1.jpg to memory6.jpg
+for (let i = 1; i <= 6; i++) {
+  const img = new Image(); img.className = "best"; img.alt = "Wedding memory " + i;
+  img.onload = () => document.getElementById("photos").append(img);
+  img.src = "memory" + i + ".jpg";
+}
+</script>
+</body>
+</html>

@@ -31,6 +31,9 @@
       <a class="btn" href="gallery.html">Our gallery</a>
       <a class="btn" href="nikahnama.html">Nikah Nama</a>
       <a class="btn gold" href="card.html">Download card</a>
+      <a class="btn gold" href="#wishes">Share a memory</a>
+      <a class="btn" href="#wishes">Wishes wall</a>
+      <a class="btn" href="qr.html">QR code</a>
     </div>
   </div></div>
 
@@ -93,7 +96,7 @@
     <details><summary>What should I wear?</summary><p>Festive traditional or formal clothes.</p></details>
     <details><summary>When should I arrive?</summary><p>Please arrive by 7:00 PM.</p></details>
     <details><summary>How do I reply?</summary><p>Fill in the form below and press Send in WhatsApp.</p></details>
-    <details><summary>Can I share photos?</summary><p>Yes please. Send your photos to the couple after the celebration.</p></details>
+    <details><summary>Can I share photos?</summary><p>Yes please. Use the "Wishes &amp; memories" section below to post a message and your photos.</p></details>
   </section>
 
   <section class="panel">
@@ -107,6 +110,28 @@
       <button class="btn" id="shower">Shower petals</button>
       <button class="btn gold" id="party">Celebrate</button>
     </div>
+  </section>
+
+  <section class="panel" id="memories-share">
+    <h2>Share your memories</h2>
+    <p>Write a message for the couple and add the photos you took. Everything appears on our wall.</p>
+    <div class="row"><a class="btn gold" href="#wishes">Write a message or add a photo</a><a class="btn" id="album" target="_blank" rel="noopener" hidden>Open photo album</a></div>
+  </section>
+
+  <section id="wishes">
+    <h2>Wishes &amp; memories</h2>
+    <div id="wall" class="wall"><p>Wishes and memories from our friends will appear here.</p></div>
+    <form id="wishFormBox" class="panel wishform" hidden>
+      <h3>Leave a wish or a memory</h3>
+      <input id="wName" required maxlength="60" placeholder="Your name" aria-label="Your name">
+      <textarea id="wText" required rows="4" maxlength="600" placeholder="Your wish, or your best memory with Mehedi &amp; Lija" aria-label="Your wish or memory"></textarea>
+      <label class="filepick">Add a photo (optional)<input id="wPhoto" type="file" accept="image/*"></label>
+      <img id="wPreview" alt="Photo preview" hidden>
+      <input class="trap" id="wTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row"><button class="btn gold" id="wSend" type="submit">Post to the wall</button></div>
+      <p id="wMsg" role="status"></p>
+    </form>
+    <div class="row"><a class="btn gold" id="wishForm" target="_blank" rel="noopener" hidden>Write a wish</a></div>
   </section>
 
   <section class="panel" id="rsvp">
@@ -127,6 +152,10 @@
 <button class="btn" id="top" aria-label="Back to top" hidden>&#8593;</button>
 
 <script src="js/config.js"></script>
+<script>if (!location.hash && Date.now() >= Date.parse(INFO.thankYouFrom)) location.replace("thanks.html");</script>
 <script src="js/main.js"></script>
+<script src="js/extras.js"></script>
 </body>
 </html>
+
+</body></html>

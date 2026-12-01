@@ -14,15 +14,32 @@
   <section style="margin-top:32px">
     <h2>Our memories</h2>
     <p>Mehedi &amp; Lija</p>
-    <div class="row"><button class="btn gold" id="play" type="button">Play slideshow</button><button class="btn" id="hearts" type="button">Send love</button></div>
+    <div class="row"><a class="btn gold" href="#wishes">Share a memory</a><button class="btn gold" id="play" type="button">Play slideshow</button><button class="btn" id="hearts" type="button">Send love</button></div>
     <div class="grid" id="grid"></div>
     <p id="empty" hidden>These are demo pictures. Our photos are coming soon.</p>
+  </section>
+  <section id="wishes" style="margin-top:48px">
+    <h2>Memories from our friends</h2>
+    <p>Share your best memory, a message or a photo.</p>
+    <form id="wishFormBox" class="panel wishform" hidden>
+      <h3>Leave a wish or a memory</h3>
+      <input id="wName" required maxlength="60" placeholder="Your name" aria-label="Your name">
+      <textarea id="wText" required rows="4" maxlength="600" placeholder="Your wish, or your best memory with Mehedi &amp; Lija" aria-label="Your wish or memory"></textarea>
+      <label class="filepick">Add a photo (optional)<input id="wPhoto" type="file" accept="image/*"></label>
+      <img id="wPreview" alt="Photo preview" hidden>
+      <input class="trap" id="wTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row"><button class="btn gold" id="wSend" type="submit">Post to the wall</button></div>
+      <p id="wMsg" role="status"></p>
+    </form>
+    <div id="wall" class="wall"><p>Wishes and memories from our friends will appear here.</p></div>
   </section>
 </main>
 <dialog id="box" aria-label="Photo viewer">
   <img id="big" alt="">
   <div class="row"><button class="btn" id="prev">Previous</button><button class="btn gold" id="close">Close</button><button class="btn" id="next">Next</button></div>
 </dialog>
+<script src="js/config.js"></script>
+<script src="js/extras.js"></script>
 <script src="js/gallery.js"></script>
 </body>
 </html>
