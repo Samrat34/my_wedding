@@ -88,10 +88,11 @@ function setupForm(){
     if (by("wTrap").value) return;                      // spam trap
     send.disabled = true; msg.textContent = "Sending...";
     try {
+      const hasPhoto = !!pic.files[0];
       const body = {name: by("wName").value.trim(), wish: by("wText").value.trim()};
       if (pic.files[0]) body.photo = await shrink(pic.files[0]), body.mime = "image/jpeg";
       await fetch(api, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)});
-      msg.textContent = "Thank you! Your message has been sent.";
+      msg.textContent = hasPhoto ? "Thank you! Your photo will appear on the wall after we have had a look at it." : "Thank you! Your message has been sent.";
       form.reset(); prev.hidden = true;
       setTimeout(loadFromApi, 4000);
     } catch { msg.textContent = "Sorry, that did not send. Please try again."; }

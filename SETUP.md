@@ -29,13 +29,13 @@ Open `js/config.js` and paste the URL:
        https://YOUR-USERNAME.github.io/wedding/
 5. Put that link in `siteUrl` in `js/config.js` too.
 
-## Moderation (optional)
+## Moderation
 
-- By default every post appears immediately.
-- To approve posts yourself: in `Code.gs` change `AUTO_APPROVE = true` to `false`,
-  then **Deploy > Manage deployments > Edit > Version: New version > Deploy**.
-  New posts then wait in the sheet. Type **YES** in the Approved column to show one.
-- To remove a post, delete the row (or clear the YES).
+- Wishes without a photo appear immediately.
+- Posts with a photo wait for you. In the sheet, click the link in the **PhotoLink** column to look at the photo,
+  then type **YES** in the **Approved** column to show it on the website.
+- To remove a post: delete the row, then delete the photo from the Drive folder "Mehedi & Lija Wedding Memories".
+- To change the rules, edit `AUTO_APPROVE_TEXT` / `AUTO_APPROVE_PHOTOS` at the top of `Code.gs`.
 
 ## If you change Code.gs later
 

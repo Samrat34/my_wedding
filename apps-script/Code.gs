@@ -5,7 +5,8 @@
  */
 const SHEET_NAME   = 'Wishes';
 const FOLDER_NAME  = 'Mehedi & Lija Wedding Memories';
-const AUTO_APPROVE = true;              // false = new posts stay hidden until you type YES in the Approved column
+const AUTO_APPROVE_TEXT   = true;   // wishes WITHOUT a photo appear right away
+const AUTO_APPROVE_PHOTOS = false;  // posts WITH a photo wait until you type YES in the Approved column
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 const MAX_SHOWN = 100;
 
@@ -14,7 +15,7 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(['Time', 'Name', 'Wish', 'PhotoId', 'Approved']);
+    sh.appendRow(['Time', 'Name', 'Wish', 'PhotoId', 'Approved', 'PhotoLink']);
     sh.setFrozenRows(1);
   }
   return sh;
@@ -60,8 +61,10 @@ function doPost(e) {
       file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
       photoId = file.getId();
     }
-    sheet_().appendRow([new Date(), name, wish, photoId, AUTO_APPROVE ? 'YES' : '']);
-    return json_({ok: true});
+    const approved = photoId ? AUTO_APPROVE_PHOTOS : AUTO_APPROVE_TEXT;
+    const link = photoId ? 'https://drive.google.com/file/d/' + photoId + '/view' : '';
+    sheet_().appendRow([new Date(), name, wish, photoId, approved ? 'YES' : '', link]);
+    return json_({ok: true, pending: !approved});
   } catch (err) {
     return json_({ok: false, error: String(err)});
   } finally {
