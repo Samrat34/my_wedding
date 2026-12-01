@@ -10,7 +10,7 @@ const INFO = {
   start: "2026-12-18T19:00:00+06:00",
   end:   "2026-12-18T23:00:00+06:00",
   whatsapp: "8801789173349",   // country code + number, digits only
-  siteUrl: "",          // your GitHub link, e.g. "https://username.github.io/wedding/"
+  siteUrl: "https://samrat34.github.io/my_wedding/",          // your GitHub link, e.g. "https://username.github.io/wedding/"
   albumUrl: "",         // shared Google Photos or Drive album link
   wishApiUrl: "c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\apps-script c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\css c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\demo c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\js c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\card.html c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\gallery.html c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\index.html c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\nikahnama.html c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\qr.html c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\SETUP.md c:\Users\Tech_Drrive\Downloads\files\Mehedi_and_Lija_Wedding\thanks.html",       // Apps Script Web App URL (see SETUP.md). Turns on the wish + photo form
   wishFormUrl: "",      // Google Form where guests write a wish
