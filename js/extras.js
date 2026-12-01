@@ -75,6 +75,17 @@ function shrink(file, max = 1280){
     img.src = url;
   });
 }
+// backup sender: a hidden form posted into a hidden frame (works when fetch is blocked)
+function viaForm(payload){
+  return new Promise(done => {
+    const id = "wf" + Date.now();
+    const fr = Object.assign(document.createElement("iframe"), {name: id, hidden: true});
+    const f = Object.assign(document.createElement("form"), {method: "POST", action: api, target: id, hidden: true});
+    f.append(Object.assign(document.createElement("input"), {type: "hidden", name: "payload", value: payload}));
+    document.body.append(fr, f); f.submit();
+    setTimeout(() => { fr.remove(); f.remove(); done(); }, 7000);
+  });
+}
 function setupForm(){
   const form = by("wishFormBox"); if (!form) return;
   form.hidden = false;
@@ -90,12 +101,17 @@ function setupForm(){
     try {
       const hasPhoto = !!pic.files[0];
       const body = {name: by("wName").value.trim(), wish: by("wText").value.trim()};
-      if (pic.files[0]) body.photo = await shrink(pic.files[0]), body.mime = "image/jpeg";
-      await fetch(api, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)});
+      if (hasPhoto) {
+        try { body.photo = await shrink(pic.files[0]); body.mime = "image/jpeg"; }
+        catch { msg.textContent = "That photo could not be read. Please choose a JPG or PNG picture."; send.disabled = false; return; }
+      }
+      const payload = JSON.stringify(body);
+      try { await fetch(api, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: payload}); }
+      catch (err) { console.warn("fetch was blocked, using form fallback", err); await viaForm(payload); }
       msg.textContent = hasPhoto ? "Thank you! Your photo will appear on the wall after we have had a look at it." : "Thank you! Your message has been sent.";
       form.reset(); prev.hidden = true;
       setTimeout(loadFromApi, 4000);
-    } catch { msg.textContent = "Sorry, that did not send. Please try again."; }
+    } catch (err) { console.error(err); msg.textContent = "Sorry, that did not send (" + (err && err.message || "network problem") + "). Please try again."; }
     send.disabled = false;
   };
 }

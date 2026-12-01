@@ -46,7 +46,8 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
-    const d = JSON.parse(e.postData.contents);
+    const raw = (e.parameter && e.parameter.payload) || e.postData.contents;   // form backup or normal post
+    const d = JSON.parse(raw);
     const name = safe_(d.name).slice(0, 60);
     const wish = safe_(d.wish).slice(0, 600);
     if (!name || !wish) return json_({ok: false, error: 'Name and message are required'});
