@@ -68,7 +68,7 @@ let timer;
 function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => t.classList.remove("show"), 2800); }
 async function copy(text){ try { await navigator.clipboard.writeText(text); return true; } catch { return false; } }
 $("share").onclick = async () => {
-  const text = `You're invited! ${title}, Friday 18 December 2026, ${INFO.time}, ${place}.`;
+  const text = `You're invited! ${title}, Friday 19 December 2026, ${INFO.time}, ${place}.`;
   if (await copy(text)) toast("Invitation copied"); else { $("reply").textContent = text; toast("Select and copy the text below"); $("reply").scrollIntoView(); }
 };
 $("shower").onclick = burst;
